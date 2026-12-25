@@ -1,0 +1,19 @@
+name: "成都自来水账单"
+description: "首次启动安装水费集成，提供本地识别服务。余额、欠费和历史用水量同步至 HA。"
+version: "0.4.0"
+slug: cdwater
+url: "https://github.com/wjzmm/ha-cdwater-app"
+arch:
+  - amd64
+startup: services
+boot: auto
+init: true
+host_network: false
+homeassistant_api: false
+hassio_api: false
+map:
+  - type: homeassistant_config
+    path: /homeassistant
+    read_only: false
+options: {}
+schema: {}

@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!bootstrap.py
+!server.py
+!LICENSE
+!requirements.txt
+!integration
+!integration/**
+**/__pycache__/
+**/*.pyc
+**/_cdwater_link.py

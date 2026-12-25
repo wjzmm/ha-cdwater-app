@@ -1,0 +1,13 @@
+{
+  "domain": "cdwater",
+  "name": "Chengdu Water",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "iot_class": "cloud_polling",
+  "version": "0.4.0",
+  "documentation": "https://github.com/wjzmm/ha-cdwater-app",
+  "issue_tracker": "https://github.com/wjzmm/ha-cdwater-app/issues"
+}

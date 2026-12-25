@@ -1,0 +1,35 @@
+# 成都自来水账单 · Home Assistant OS
+
+一个应用，包含本地识别服务和水费集成。安装后可在 HA 中查看上期水费、账单月、用水量、水表读数、预付余额、欠费和历史明细。默认每 24 小时查询一次。此社区项目与供水公司无隶属关系，不提供缴费或代扣。
+
+**适用环境**　x86-64（amd64）的 Home Assistant OS，可运行在虚拟机里。暂不支持 ARM、树莓派或单独的 Home Assistant Container。首次构建需要能下载 Docker Hub、GHCR、Debian 和 PyPI 的依赖。请先备份 HA。
+
+## 安装
+
+[![在 Home Assistant 中添加应用仓库](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fwjzmm%2Fha-cdwater-app)
+
+1. 点击上方按钮，在自己的 HA 中确认添加仓库。也可以在「设置 → 应用 → 应用商店 → 右上角菜单 → 仓库」粘贴下方地址。
+2. 搜索 **成都自来水账单**，点击「安装」。安装完成后点击「启动」，保留开机启动。首次构建可能需要几分钟。
+3. 在应用日志中看到「成都自来水集成已安装」且应用保持运行后，选择方便的时间重启一次 **Home Assistant Core**。应用不会主动重启 HA。
+4. 点击下方按钮，或打开「设置 → 设备与服务 → 添加集成」搜索 **Chengdu Water**。输入自己有权查询的 **9 位水费用户号**，其余用默认值。首次同步后请和[供水公司账单](https://www.cdwater.com.cn/htm/waterbill.html)核对。
+
+```text
+https://github.com/wjzmm/ha-cdwater-app
+```
+
+[![向 Home Assistant 添加成都自来水集成](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=cdwater)
+
+## 安装前必读
+
+- 应用需要以可写方式挂载 HA 配置目录。安装程序只在 `custom_components` 下创建暂存目录和 `cdwater` 集成，缺少父目录时会创建它。只在你信任此仓库的情况下授权。
+- 如果已有其他版本的 `cdwater`，应用会保留文件并停止安装。已在用旧版的家庭可继续使用旧版，无需重复安装。请先阅读[迁移和卸载说明](cdwater/DOCS.md)。
+- 运行中的识别服务使用非特权用户，不发布局域网端口。配置目录的可写挂载仍然存在。安装时生成的内部密钥、户号、HA 历史和备份均需妥善保护。提交问题时请勿上传这些内容。
+- HA 会保存用户号并向供水方查询账单。仅处理本人获授权的账单，请遵守供水方的服务条款。网站改版、服务不可用或识别失败会影响同步。查询失败不能作为没有欠费的依据。
+
+## 维护
+
+[使用与故障排查](cdwater/DOCS.md) · [更新记录](cdwater/CHANGELOG.md) · [许可证](LICENSE)
+
+集成和配套服务基于 [sunrise0-li/ha-cdwater 0.3.0](https://github.com/sunrise0-li/ha-cdwater/tree/530b14e60f97b76a756985805f00e1467dec39dd)，保留原 MIT 许可。模型及第三方依赖在构建时从各自软件源下载，适用各自的许可证。
+
+开发者可运行 `python3 -B -m unittest discover -s tests -v`。在 Linux amd64 Docker 环境还可运行 `bash tests/smoke.sh`。容器测试使用临时卷及关闭外部网络的运行环境，不查询真实账户。

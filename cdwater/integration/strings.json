@@ -1,0 +1,62 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "成都自来水",
+        "description": "请填写自家的 9 位水费用户号，可在成都自来水账单里查看。绑定后由 HA 保存，默认每天向供水公司查询一次。",
+        "data": {
+          "kh": "9 位用户号",
+          "name": "备注名称（可选）",
+          "scan_interval": "查询间隔（小时，建议保留 24）"
+        }
+      },
+      "init": {
+        "title": "成都自来水选项",
+        "data": {
+          "scan_interval": "刷新间隔（小时）"
+        }
+      }
+    },
+    "error": {
+      "invalid_kh": "用户号必须是 9 位数字"
+    },
+    "abort": {
+      "already_configured": "该用户号已配置"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "成都自来水选项",
+        "data": {
+          "scan_interval": "刷新间隔（小时）"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "prepaid_balance": {
+        "name": "预付费余额"
+      },
+      "arrears": {
+        "name": "共计欠费"
+      },
+      "bill_month": {
+        "name": "上期账单月"
+      },
+      "bill_usage": {
+        "name": "上期用水量"
+      },
+      "bill_charge": {
+        "name": "上期水费"
+      },
+      "bill_reading": {
+        "name": "本期表底数"
+      },
+      "bill_history": {
+        "name": "账单明细"
+      }
+    }
+  }
+}
