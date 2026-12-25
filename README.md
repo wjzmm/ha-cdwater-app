@@ -28,6 +28,14 @@ https://github.com/wjzmm/ha-cdwater-app
 
 ## 维护
 
+### 0.4.0 验证范围
+
+在独立的 amd64 HAOS 18.4、Supervisor 2026.12.4、Core 2026.12.3 环境中，通过公开仓库完成了商店安装、首次启动、重启 Core、搜索集成和中文表单校验。首次尝试受 Docker Hub 连接超时影响，补齐同版本的 Docker 官方构建工具缓存后安装成功。此版本仍需要本机构建，请提前检查网络条件。
+
+核对了应用重启后原有文件和内部连接信息保持不变，内部服务能识别本地生成的普通测试图片。传感器使用模拟账单验证，未使用实际户号，也未验证供水方网站的在线查询。
+
+### 相关链接
+
 [使用与故障排查](cdwater/DOCS.md) · [更新记录](cdwater/CHANGELOG.md) · [许可证](LICENSE)
 
 集成和配套服务基于 [sunrise0-li/ha-cdwater 0.3.0](https://github.com/sunrise0-li/ha-cdwater/tree/530b14e60f97b76a756985805f00e1467dec39dd)，保留原 MIT 许可。模型及第三方依赖在构建时从各自软件源下载，适用各自的许可证。

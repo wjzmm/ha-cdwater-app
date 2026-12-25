@@ -25,6 +25,8 @@ HA 负责保存户号和向供水公司发起查询，配套服务在 HA 内部�
 
 在「设置 → 系统 → 日志」切换到 **Supervisor**，按点击「安装」的时间查找第一条具体错误。末尾的 `An unknown error occurred` 只是一条汇总提示。
 
+**先确认后台是否已经完成。** 一次全新 amd64 HAOS 实测中，构建耗时约 31 分钟，前端出现了 `Unknown error, see supervisor logs`，但后台日志记录了安装成功。如果看到了 `Build … done` 和 `App '…_cdwater' successfully installed`，请刷新页面，打开「设置 → 应用 → 成都自来水账单」并点击「启动」。如果日志只有 `Starting build`，请先等待后台返回结果，避免重复安装。实际用时取决于网络和硬件。
+
 | 日志关键字 | 所处阶段 | 处理方法 |
 | --- | --- | --- |
 | `supervisor needs to be updated first` | 首次开机 | 等待 Supervisor 更新完成，再添加仓库。 |
